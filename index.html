@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario y Ventas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Gestión de Inventario y Ventas</h1>
+        <p>Administración de una pequeña empresa comercial</p>
+    </header>
+
+    <nav>
+        <button onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button onclick="mostrarSeccion('productos')">Productos</button>
+        <button onclick="mostrarSeccion('ventas')">Ventas</button>
+        <button onclick="mostrarSeccion('reportes')">Reportes</button>
+    </nav>
+
+    <main>
+        <section id="inicio" class="seccion">
+            <h2>Panel principal</h2>
+            <div class="tarjetas">
+                <article class="tarjeta">
+                    <h3>Productos</h3>
+                    <p id="totalProductos">0</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Ventas registradas</h3>
+                    <p id="totalVentas">0</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Unidades disponibles</h3>
+                    <p id="totalStock">0</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="productos" class="seccion oculto">
+            <h2>Gestión de productos</h2>
+            <form id="formProducto">
+                <input id="nombre" placeholder="Nombre del producto" required>
+                <input id="precio" type="number" min="0.01" step="0.01" placeholder="Precio" required>
+                <input id="stock" type="number" min="0" step="1" placeholder="Cantidad" required>
+                <button type="submit">Registrar producto</button>
+            </form>
+            <div id="listaProductos"></div>
+        </section>
+
+        <section id="ventas" class="seccion oculto">
+            <h2>Registro de ventas</h2>
+            <form id="formVenta">
+                <select id="productoVenta" required>
+                    <option value="">Seleccionar producto</option>
+                </select>
+                <input id="cantidadVenta" type="number" min="1" step="1" placeholder="Cantidad" required>
+                <button type="submit">Registrar venta</button>
+            </form>
+            <div id="listaVentas"></div>
+        </section>
+
+        <section id="reportes" class="seccion oculto">
+            <h2>Reporte de ventas</h2>
+            <h3 id="ingresos">Ingresos: $0</h3>
+            <div id="reporteVentas"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto académico - Mantenimiento de Software</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
