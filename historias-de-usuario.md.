@@ -1,0 +1,48 @@
+
+# Historias de usuario
+## Sistema web para gestión de inventario y ventas
+
+### HU01. Registro de productos
+Como administrador, quiero registrar productos con nombre, precio y cantidad disponible para mantener actualizado el inventario.
+
+Criterios de aceptación:
+- El sistema permite ingresar el nombre del producto.
+- Permite registrar precio y cantidad.
+- Los datos quedan almacenados.
+- El producto aparece en el inventario.
+
+### HU02. Consulta de inventario
+Como administrador, quiero consultar los productos registrados y sus existencias para conocer la disponibilidad.
+
+Criterios de aceptación:
+- Se visualizan los productos registrados.
+- Se muestra el precio de cada producto.
+- Se muestra la cantidad disponible.
+- Se informa cuando no existen productos.
+
+### HU03. Actualización de productos
+Como administrador, quiero modificar la información de un producto para mantener los datos actualizados.
+
+Criterios de aceptación:
+- Se puede seleccionar un producto.
+- Se pueden modificar nombre, precio y cantidad.
+- Los cambios se guardan correctamente.
+- La información actualizada se refleja en el inventario.
+
+### HU04. Registro de ventas
+Como vendedor, quiero registrar ventas de productos para controlar las operaciones comerciales.
+
+Criterios de aceptación:
+- Se puede seleccionar un producto.
+- Se ingresa la cantidad vendida.
+- El sistema valida las existencias.
+- Se descuenta la cantidad vendida del inventario.
+
+### HU05. Consulta de reportes
+Como administrador, quiero consultar reportes de ventas para conocer los ingresos y las operaciones realizadas.
+
+Criterios de aceptación:
+- Se muestra el número de ventas.
+- Se muestran los ingresos acumulados.
+- Se muestran los productos registrados.
+- Se muestra la cantidad de unidades disponibles.
