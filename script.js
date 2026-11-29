@@ -61,7 +61,11 @@ function editarProducto(id) {
     document.getElementById("stock").value = producto.stock;
 
     productoEditando = id;
-    mostrarSeccion("productos");
+
+document.querySelector("#formProducto button[type='submit']")
+    .textContent = "Guardar cambios";
+
+mostrarSeccion("productos");
 }
 
 function eliminarProducto(id) {
@@ -106,6 +110,8 @@ document.getElementById("formVenta").addEventListener("submit", function(e) {
     guardarDatos();
     this.reset();
     actualizarSistema();
+    document.querySelector("#formProducto button[type='submit']")
+    .textContent = "Registrar producto";
 
     alert("Venta registrada correctamente.");
 });

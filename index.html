@@ -42,11 +42,19 @@
         <section id="productos" class="seccion oculto">
             <h2>Gestión de productos</h2>
             <form id="formProducto">
-                <input id="nombre" placeholder="Nombre del producto" required>
-                <input id="precio" type="number" min="0.01" step="0.01" placeholder="Precio" required>
-                <input id="stock" type="number" min="0" step="1" placeholder="Cantidad" required>
-                <button type="submit">Registrar producto</button>
-            </form>
+    <input id="nombre" placeholder="Nombre del producto" required>
+
+    <input id="precio" type="number" min="0.01"
+    step="0.01" placeholder="Precio" required>
+
+    <input id="stock" type="number" min="0"
+    step="1" placeholder="Cantidad" required>
+
+    <button type="submit">Registrar producto</button>
+</form>
+
+<h3>Productos registrados</h3>
+<div id="listaProductos"></div>
             <div id="listaProductos"></div>
         </section>
 
