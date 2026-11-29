@@ -149,15 +149,19 @@ function actualizarSistema() {
         `).join("") || "<p>No hay ventas registradas.</p>";
 
     const ingresos = ventas.reduce((total, v) => total + v.total, 0);
+    const promedioVenta = ventas.length > 0
+    ? ingresos / ventas.length
+    : 0;
 
     document.getElementById("ingresos").textContent =
         "Ingresos: " + formato(ingresos);
 
     document.getElementById("reporteVentas").innerHTML =
-        `<p>Productos registrados: ${productos.length}</p>
-         <p>Operaciones de venta: ${ventas.length}</p>
-         <p>Unidades disponibles: ${productos.reduce((t, p) => t + p.stock, 0)}</p>
-         <p>Ingresos acumulados: ${formato(ingresos)}</p>`;
+    `<p>Productos registrados: ${productos.length}</p>
+     <p>Operaciones de venta: ${ventas.length}</p>
+     <p>Unidades disponibles: ${productos.reduce((t, p) => t + p.stock, 0)}</p>
+     <p>Ingresos acumulados: ${formato(ingresos)}</p>
+     <p>Promedio por venta: ${formato(promedioVenta)}</p>`;
 }
 
 function formato(valor) {
