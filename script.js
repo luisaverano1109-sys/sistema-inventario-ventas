@@ -217,4 +217,5 @@ function escapar(texto) {
     })[caracter]);
 }
 
+alert("JavaScript está funcionando");
 actualizarSistema();
