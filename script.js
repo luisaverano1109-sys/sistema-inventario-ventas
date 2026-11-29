@@ -123,10 +123,16 @@ if (cantidad > producto.stock) {
     producto.stock -= cantidad;
 
     guardarDatos();
-    this.reset();
-    actualizarSistema();
+this.reset();
+actualizarSistema();
+
+document.querySelector("#formProducto button[type='submit']")
+    .textContent = "Registrar producto";
+
 if (esNuevo) {
     alert("Producto registrado correctamente.");
+} else {
+    alert("Producto actualizado correctamente.");
 }
 
 document.querySelector("#formProducto button[type='submit']")
