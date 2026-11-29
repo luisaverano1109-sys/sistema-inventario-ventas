@@ -14,50 +14,57 @@ function mostrarSeccion(id) {
     });
 
     document.getElementById(id).classList.remove("oculto");
-
     actualizarSistema();
 }
 
+// REGISTRAR Y ACTUALIZAR PRODUCTOS
 document.getElementById("formProducto").addEventListener("submit", function(e) {
     e.preventDefault();
 
+    const esNuevo = productoEditando === null;
     const nombre = document.getElementById("nombre").value.trim();
     const precio = Number(document.getElementById("precio").value);
     const stock = Number(document.getElementById("stock").value);
 
-    if (!nombre || precio <= 0 || stock < 0) {
+    if (!nombre || !Number.isFinite(precio) || precio <= 0 ||
+        !Number.isInteger(stock) || stock < 0) {
         alert("Verifica los datos del producto.");
         return;
     }
 
-    if (productoEditando !== null) {
-        productos = productos.map(p =>
-            p.id === productoEditando
-                ? {...p, nombre, precio, stock}
-                : p
-        );
-        productoEditando = null;
-    } else {
+    if (esNuevo) {
         productos.push({
             id: Date.now(),
             nombre,
             precio,
             stock
         });
+    } else {
+        productos = productos.map(p =>
+            p.id === productoEditando
+                ? { ...p, nombre, precio, stock }
+                : p
+        );
     }
 
+    productoEditando = null;
     guardarDatos();
-this.reset();
-actualizarSistema();
+    this.reset();
 
-if (productoEditando === null) {
-    alert("Producto registrado correctamente.");
-}
+    document.querySelector("#formProducto button[type='submit']")
+        .textContent = "Registrar producto";
+
+    actualizarSistema();
+
+    alert(esNuevo
+        ? "Producto registrado correctamente."
+        : "Producto actualizado correctamente."
+    );
 });
 
+// EDITAR PRODUCTOS
 function editarProducto(id) {
     const producto = productos.find(p => p.id === id);
-
     if (!producto) return;
 
     document.getElementById("nombre").value = producto.nombre;
@@ -66,12 +73,13 @@ function editarProducto(id) {
 
     productoEditando = id;
 
-document.querySelector("#formProducto button[type='submit']")
-    .textContent = "Guardar cambios";
+    document.querySelector("#formProducto button[type='submit']")
+        .textContent = "Guardar cambios";
 
-mostrarSeccion("productos");
+    mostrarSeccion("productos");
 }
 
+// ELIMINAR PRODUCTOS
 function eliminarProducto(id) {
     const tieneVentas = ventas.some(v => v.productoId === id);
 
@@ -87,9 +95,9 @@ function eliminarProducto(id) {
     }
 }
 
+// REGISTRAR VENTAS
 document.getElementById("formVenta").addEventListener("submit", function(e) {
     e.preventDefault();
-    const esNuevo = productoEditando === null;
 
     const id = Number(document.getElementById("productoVenta").value);
     const cantidad = Number(document.getElementById("cantidadVenta").value);
@@ -97,19 +105,19 @@ document.getElementById("formVenta").addEventListener("submit", function(e) {
     const producto = productos.find(p => p.id === id);
 
     if (!producto) {
-    alert("Debes seleccionar un producto.");
-    return;
-}
+        alert("Debes seleccionar un producto.");
+        return;
+    }
 
-if (!Number.isInteger(cantidad) || cantidad <= 0) {
-    alert("Ingresa una cantidad válida.");
-    return;
-}
+    if (!Number.isInteger(cantidad) || cantidad <= 0) {
+        alert("Ingresa una cantidad válida.");
+        return;
+    }
 
-if (cantidad > producto.stock) {
-    alert("No hay suficientes unidades disponibles.");
-    return;
-}
+    if (cantidad > producto.stock) {
+        alert("No hay suficientes unidades disponibles.");
+        return;
+    }
 
     ventas.push({
         id: Date.now(),
@@ -123,24 +131,13 @@ if (cantidad > producto.stock) {
     producto.stock -= cantidad;
 
     guardarDatos();
-this.reset();
-actualizarSistema();
-
-document.querySelector("#formProducto button[type='submit']")
-    .textContent = "Registrar producto";
-
-if (esNuevo) {
-    alert("Producto registrado correctamente.");
-} else {
-    alert("Producto actualizado correctamente.");
-}
-
-document.querySelector("#formProducto button[type='submit']")
-    .textContent = "Registrar producto";
+    this.reset();
+    actualizarSistema();
 
     alert("Venta registrada correctamente.");
 });
 
+// ACTUALIZAR EL SISTEMA
 function actualizarSistema() {
     document.getElementById("totalProductos").textContent = productos.length;
     document.getElementById("totalVentas").textContent = ventas.length;
@@ -154,14 +151,14 @@ function actualizarSistema() {
                 <div>
                     <strong>${escapar(p.nombre)}</strong>
                     <p>Precio: ${formato(p.precio)}</p>
-<p>Stock disponible: ${p.stock}</p>
-<p>Estado: ${
-    p.stock === 0
-        ? "Agotado"
-        : p.stock <= 5
-            ? "Stock bajo"
-            : "Disponible"
-}</p>
+                    <p>Stock disponible: ${p.stock}</p>
+                    <p>Estado: ${
+                        p.stock === 0
+                            ? "Agotado"
+                            : p.stock <= 5
+                                ? "Stock bajo"
+                                : "Disponible"
+                    }</p>
                 </div>
                 <div>
                     <button class="editar" onclick="editarProducto(${p.id})">Editar</button>
@@ -189,18 +186,18 @@ function actualizarSistema() {
 
     const ingresos = ventas.reduce((total, v) => total + v.total, 0);
     const promedioVenta = ventas.length > 0
-    ? ingresos / ventas.length
-    : 0;
+        ? ingresos / ventas.length
+        : 0;
 
     document.getElementById("ingresos").textContent =
         "Ingresos: " + formato(ingresos);
 
     document.getElementById("reporteVentas").innerHTML =
-    `<p>Productos registrados: ${productos.length}</p>
-     <p>Operaciones de venta: ${ventas.length}</p>
-     <p>Unidades disponibles: ${productos.reduce((t, p) => t + p.stock, 0)}</p>
-     <p>Ingresos acumulados: ${formato(ingresos)}</p>
-     <p>Promedio por venta: ${formato(promedioVenta)}</p>`;
+        `<p>Productos registrados: ${productos.length}</p>
+         <p>Operaciones de venta: ${ventas.length}</p>
+         <p>Unidades disponibles: ${productos.reduce((t, p) => t + p.stock, 0)}</p>
+         <p>Ingresos acumulados: ${formato(ingresos)}</p>
+         <p>Promedio por venta: ${formato(promedioVenta)}</p>`;
 }
 
 function formato(valor) {
