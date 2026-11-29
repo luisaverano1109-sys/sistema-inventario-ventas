@@ -122,7 +122,15 @@ function actualizarSistema() {
             <article class="registro">
                 <div>
                     <strong>${escapar(p.nombre)}</strong>
-                    <p>Precio: ${formato(p.precio)} | Stock: ${p.stock}</p>
+                    <p>Precio: ${formato(p.precio)}</p>
+<p>Stock disponible: ${p.stock}</p>
+<p>Estado: ${
+    p.stock === 0
+        ? "Agotado"
+        : p.stock <= 5
+            ? "Stock bajo"
+            : "Disponible"
+}</p>
                 </div>
                 <div>
                     <button class="editar" onclick="editarProducto(${p.id})">Editar</button>
