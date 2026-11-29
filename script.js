@@ -47,8 +47,12 @@ document.getElementById("formProducto").addEventListener("submit", function(e) {
     }
 
     guardarDatos();
-    this.reset();
-    actualizarSistema();
+this.reset();
+actualizarSistema();
+
+if (productoEditando === null) {
+    alert("Producto registrado correctamente.");
+}
 });
 
 function editarProducto(id) {
@@ -85,6 +89,7 @@ function eliminarProducto(id) {
 
 document.getElementById("formVenta").addEventListener("submit", function(e) {
     e.preventDefault();
+    const esNuevo = productoEditando === null;
 
     const id = Number(document.getElementById("productoVenta").value);
     const cantidad = Number(document.getElementById("cantidadVenta").value);
@@ -110,7 +115,11 @@ document.getElementById("formVenta").addEventListener("submit", function(e) {
     guardarDatos();
     this.reset();
     actualizarSistema();
-    document.querySelector("#formProducto button[type='submit']")
+if (esNuevo) {
+    alert("Producto registrado correctamente.");
+}
+
+document.querySelector("#formProducto button[type='submit']")
     .textContent = "Registrar producto";
 
     alert("Venta registrada correctamente.");
