@@ -96,10 +96,20 @@ document.getElementById("formVenta").addEventListener("submit", function(e) {
 
     const producto = productos.find(p => p.id === id);
 
-    if (!producto || cantidad <= 0 || cantidad > producto.stock) {
-        alert("Producto no disponible o cantidad insuficiente.");
-        return;
-    }
+    if (!producto) {
+    alert("Debes seleccionar un producto.");
+    return;
+}
+
+if (!Number.isInteger(cantidad) || cantidad <= 0) {
+    alert("Ingresa una cantidad válida.");
+    return;
+}
+
+if (cantidad > producto.stock) {
+    alert("No hay suficientes unidades disponibles.");
+    return;
+}
 
     ventas.push({
         id: Date.now(),
